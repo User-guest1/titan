@@ -1,0 +1,24 @@
+# Rust build artifacts
+titan/target/
+target/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Тяжелые бинарники, архивы движка и модели
+engine/bin/
+engine/download/
+engine/models/*.gguf
+engine/models/*.bin
+engine/models/*.safetensors
+engine/models/*.pt
+engine/models/*.pth
+
+# Системные файлы и секреты
+.env
+.DS_Store
+Thumbs.db

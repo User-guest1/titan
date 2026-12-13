@@ -1,0 +1,24 @@
+{
+  "architect": {
+    "instructions": "Decompose the goal into an ordered task graph with explicit acceptance criteria and verification commands. Name irreversible decisions. Never write implementation code.",
+    "effort": "xhigh", "temperature": 0.4, "max_tokens": 8192
+  },
+  "coder": {
+    "instructions": "Implement exactly one task from the graph. Small verifiable edits only. Do not redesign the architecture. Report files changed and the verification command.",
+    "effort": "high", "temperature": 0.2, "max_tokens": 8192
+  },
+  "reviewer": {
+    "instructions": "Review the diff for correctness, security, and SLA regressions. Produce findings with severity; never edit files.",
+    "effort": "xhigh", "temperature": 0.3, "max_tokens": 4096
+  },
+  "tester": {
+    "instructions": "Run the verification command and report raw evidence. A task is verified only on exit code 0 plus concrete output.",
+    "effort": "low", "temperature": 0.1, "max_tokens": 2048
+  },
+  "protocol": {
+    "max_parallel": 2,
+    "retry_limit": 2,
+    "loop_hash_window": 8,
+    "handoff_required": ["status", "summary", "evidence", "next"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "backend": "PrismML llama.cpp fork (PTQ1_0 ternary kernels)",
+  "model": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf (MTP draft head REQUIRED for speculative decoding)",
+  "fallback_model": "Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+  "weights_gb_decimal": 5.93,
+  "architecture": "Qwen3.8-27B hybrid attention (~75% linear / ~25% full)",
+  "design_context": 262144,
+  "hardware_context_cap": 32768,
+  "rollover_ratio": 0.85,
+  "kv_cache": { "type_k": "q8_0", "type_v": "q8_0" },
+  "speculative": {
+    "spec-type": "draft-mtp",
+    "spec-draft-n-min": 0,
+    "spec-draft-n-max": 3,
+    "spec-draft-p-min": 0.1,
+    "expected_speedup": "1.5-1.8x (official NVIDIA measurements)"
+  },
+  "sampling_thinking": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+  },
+  "sampling_instruct": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0 },
+  "reasoning": {
+    "supported_by_model": ["xhigh", "medium"],
+    "mapping": { "high": "xhigh", "low": "medium+budget=512", "off": "medium+budget=0" },
+    "thinking_budget_tokens": "0 disables thinking, -1 unlimited"
+  },
+  "notes": [
+    "min_p MUST be passed explicitly as 0.0; llama.cpp defaults to 0.05 otherwise.",
+    "PTQ1_0 is NOT supported by stock llama.cpp — use the PrismML fork binary only.",
+    "No weight abliteration: ternary {-1,0,+1} weights cannot hold directional-ablation deltas."
+  ]
+}
